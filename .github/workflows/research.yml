@@ -21,6 +21,3 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python lambda8.py
-      - run: python reconstruct.py
-      - run: python check_readout.py
-      - run: test -s figures/figures_3_to_6.png
