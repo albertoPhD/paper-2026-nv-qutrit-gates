@@ -3,7 +3,7 @@
 **Alberto López-García, Marcel Morillas-Rozas, Alberto Mayorgas and Javier Cerrillo**  
 EPJ Quantum Technology **13**, 96 (2026) · [DOI 10.1140/epjqt/s40507-026-00554-3](https://doi.org/10.1140/epjqt/s40507-026-00554-3)
 
-[Read the final article (PDF)](article.pdf) · [Figure data](figure-data.zip) · [Timing verification](verify_pulses.py) · [Preprint](https://arxiv.org/abs/2603.12984)
+[Read the final article (PDF)](article.pdf) · [Figure data](figure-data.zip) · [Figure 1 code](figure_1.py) · [Timing verification](verify_pulses.py) · [Preprint](https://arxiv.org/abs/2603.12984)
 
 ## What is in this repository?
 
@@ -15,6 +15,17 @@ The paper studies how to implement arbitrary three-level gates using the ground-
 | 3–4 | Phase and gate-angle trajectories at three drive ratios |
 | 5 | Ideal and dephasing trajectories |
 | 6 | Gate parameters and fidelity grid |
+
+## Recreate Figure 1
+
+The [simulation and plotting script](figure_1.py) comes from the last non-empty cell of the research notebook for this figure. It propagates the three-level states under the conventional drive and the two NV-ERC pulses, locates the conventional 98% fidelity threshold and plots duration and infidelity. These two pulse protocols address different transitions, as discussed in the article.
+
+Use a clean Python 3.12 environment from the repository root.
+
+    python -m pip install -r requirements.txt
+    python figure_1.py
+
+The script checks both 1,000-point sweeps against the archived CSV files before writing a PDF and PNG to **figures/**. The checks use an absolute tolerance of 1e-10. The final working cell extends the NV-ERC grid to 120. For comparison with Zenodo, this export uses the preceding cell’s upper bound of 100. The pulse equations are unchanged. This version also uses Matplotlib mathtext and adds the archive checks. It covers Figure 1 only. The other figures are available as data and in the paper.
 
 ## Verify the pulse durations
 
